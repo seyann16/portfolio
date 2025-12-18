@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efren Pongase - Full-Stack Developert</title>
+    <meta name="description" content="Portfolio of a Full-Stack Developer specializing in modern web technologies and AI solutions.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Css Style -->
+     <link rel="stylesheet" href="style.css">
+
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo"></div>
+        <div class="loading-text">Loading Portfolio...</div>
+    </div>
+    
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="#home" class="navbar-logo">Efren Pongase</a>
+            <ul class="navbar-nav">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#tech-stack">Tech Stack</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z"/>
+                </svg>
+            </button>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-profile">
+                <img src="2x2.png" alt="Efren Pongase" loading="lazy">
+            </div>
+            <h1 class="hero-title">Efren Pongase</h1>
+            <p class="hero-subtitle">
+                <span id="typedText"></span>
+                <span class="typing-cursor"></span>
+            </p>
+            <div class="tech-pills">
+                <span class="tech-pill">Next.js</span>
+                <span class="tech-pill">React</span>
+                <span class="tech-pill">TypeScript</span>
+                <span class="tech-pill">Node.js</span>
+                <span class="tech-pill">Python</span>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 13l3 3 7-7"/>
+                <path d="M12 18V6"/>
+            </svg>
+        </div>
+    </section>
+    
+    <!-- Tech Stack Section -->
+    <section id="tech-stack" class="section tech-stack">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Tech Stack</h2>
+            
+            <div class="tech-filters fade-in">
+                <button class="tech-filter active" data-filter="all">All</button>
+                <button class="tech-filter" data-filter="frameworks">Frameworks</button>
+                <button class="tech-filter" data-filter="languages">Languages</button>
+                <button class="tech-filter" data-filter="tools">Tools</button>
+            </div>
+            
+            <div class="tech-search fade-in">
+                <input type="text" id="techSearch" placeholder="Search technologies...">
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-category fade-in stagger-item" data-category="frameworks">
+                    <h3 class="tech-category-title">Frameworks & Libraries</h3>
+                    <div class="tech-items">
+                        <span class="tech-item" data-proficiency="Expert" data-tech="nextjs">Next.js</span>
+                        <span class="tech-item" data-proficiency="Expert" data-tech="react">React</span>
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="tailwind">Tailwind CSS</span>
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="laravel">Laravel</span>
+                        <span class="tech-item" data-proficiency="Intermediate" data-tech="vue">Vue.js</span>
+                        <span class="tech-item" data-proficiency="Intermediate" data-tech="express">Express.js</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category fade-in stagger-item" data-category="languages">
+                    <h3 class="tech-category-title">Languages</h3>
+                    <div class="tech-items">
+                        <span class="tech-item" data-proficiency="Expert" data-tech="typescript">TypeScript</span>
+                        <span class="tech-item" data-proficiency="Expert" data-tech="javascript">JavaScript</span>
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="python">Python</span>
+                        <span class="tech-item" data-proficiency="Intermediate" data-tech="java">Java</span>
+                        <span class="tech-item" data-proficiency="Intermediate" data-tech="php">PHP</span>
+                        <span class="tech-item" data-proficiency="Intermediate" data-tech="c">C/C++</span>
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="sql">SQL</span>
+                    </div>
+                </div>
+                
+                <div class="tech-category fade-in stagger-item" data-category="tools">
+                    <h3 class="tech-category-title">Tools & Platforms</h3>
+                    <div class="tech-items">
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="git">Git</span>
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="docker">Docker</span>
+                        <span class="tech-item" data-proficiency="Intermediate" data-tech="kubernetes">Kubernetes</span>
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="mysql">MySQL</span>
+                        <span class="tech-item" data-proficiency="Intermediate" data-tech="mongodb">MongoDB</span>
+                        <span class="tech-item" data-proficiency="Advanced" data-tech="aws">AWS</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="skill-progress fade-in">
+                <h3 style="text-align: center; margin-bottom: var(--space-lg); color: var(--text-primary);">Skill Levels</h3>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Frontend Development</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="95"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Backend Development</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="90"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>Database Design</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="85"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-label">
+                        <span>DevOps & Deployment</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-fill" data-width="80"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="section projects">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Featured Projects</h2>
+            
+            <div class="project-grid">
+                <div class="project-card fade-in stagger-item" data-project="feedback-radar">
+                    <div class="project-image">
+                        <img src="project-screenshot.png" alt="Feedback Radar Dashboard" loading="lazy">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Feedback Radar</h3>
+                        <p class="project-description">
+                            Real-time feedback analysis platform with sentiment analysis and AI-powered summarization. 
+                            Built with modern web technologies to help businesses understand customer sentiment.
+                        </p>
+                        <div class="project-tags">
+                            <span class="project-tag">Next.js</span>
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Tailwind CSS</span>
+                            <span class="project-tag">Laravel</span>
+                            <span class="project-tag">MySQL</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn btn-primary" target="_blank" rel="noopener">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7z"/>
+                                </svg>
+                                Live Demo
+                            </a>
+                            <a href="#" class="btn btn-secondary" target="_blank" rel="noopener">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69a3.6 3.6 0 01.1-2.64s.84-.27 2.75 1.02a9.58 9.58 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.4.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.88v2.79c0 .27.18.58.69.48A10 10 0 0022 12 10 10 0 0012 2z"/>
+                                </svg>
+                                GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience" class="section experience">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Experience</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item fade-in stagger-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">2025 - Present</div>
+                        <h3 class="timeline-title">Freelance Full-Stack Developer</h3>
+                        <p class="timeline-company">Redstage Worldwide Tech Inc.</p>
+                        <p class="timeline-description">
+                            Leading development of scalable web applications using React, Node.js, and cloud technologies. 
+                            Mentoring junior developers and architecting microservices solutions for high-traffic applications.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="section-container">
+            <h2 class="section-title fade-in">Get In Touch</h2>
+            
+            <div class="contact-container">
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" id="name" name="name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" class="form-textarea" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info fade-in">
+                    <h3>Let's Connect</h3>
+                    <p>
+                        I'm always interested in hearing about new projects and opportunities. 
+                        Whether you have a question or just want to say hi, my inbox is open!
+                    </p>
+                    
+                    <div class="contact-links">
+                        <a href="#" class="contact-link" aria-label="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2A10 10 0 002 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69a3.6 3.6 0 01.1-2.64s.84-.27 2.75 1.02a9.58 9.58 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.4.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.88v2.79c0 .27.18.58.69.48A10 10 0 0022 12 10 10 0 0012 2z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="contact-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.25 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93s-1.62.74-1.62 1.85V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="contact-link" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <div style="color: var(--text-secondary);">
+                        <p><strong>Email:</strong> <a href="mailto:efrenpongase@gmail.com" style="color: var(--accent-secondary); text-decoration: none;">efrenpongase@gmail.com</a></p>
+                        <p><strong>Location:</strong> Cebu, Philippines</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-text">
+                © 2025 Efren Pongase. Built with passion and modern web technologies.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 14l5-5 5 5z"/>
+        </svg>
+    </button>
+    
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Project Details</h3>
+                <button class="modal-close" id="modalClose">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
